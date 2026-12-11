@@ -16,6 +16,9 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
  */
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    NEXT_PUBLIC_BUILT_AT: new Date().toISOString(),
+  },
   experimental: {
     // Portal uploads (deposit proofs, product and storefront images; up to 5 MB each) go through a server action.
     serverActions: { bodySizeLimit: "25mb" },

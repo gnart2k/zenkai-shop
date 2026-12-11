@@ -25,6 +25,9 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
   const tagline = pickText(footer.tagline, locale)
   const copyright = tl("copyright", { year: new Date().getFullYear(), name: tNav("storeName") })
 
+  const version =
+    process.env.NEXT_PUBLIC_SHOW_VERSION === "true" ? (process.env.NEXT_PUBLIC_GIT_SHA ?? "unknown").slice(0, 7) : null
+
   const brandMark = branding.logo ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={branding.logo} alt="" style={{ height: 28 }} className="mb-3 w-auto object-contain" />
@@ -77,6 +80,7 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
           ) : null}
           {contact.length ? <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">{contact}</ul> : null}
           <p className="text-xs text-muted-foreground">{copyright}</p>
+          {version ? <p className="text-[10px] text-muted-foreground/60">{version}</p> : null}
         </div>
       </footer>
     )
@@ -93,6 +97,7 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
             </LocalizedClientLink>
             {tagline ? <p className="mt-3 max-w-xs text-sm text-muted-foreground">{tagline}</p> : null}
             <p className="mt-3 text-xs text-muted-foreground">{copyright}</p>
+            {version ? <p className="mt-1 text-[10px] text-muted-foreground/60">{version}</p> : null}
           </div>
 
           {rootCategories.length > 0 && (
